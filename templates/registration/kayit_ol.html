@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .form-control:focus {
+        border-color: #ced4da;
+        box-shadow: 0 0 0 0.25rem rgba(206, 212, 218, 0.5) !important;
+    }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <div class="bg-light p-4 p-md-5 rounded-3 shadow-sm mt-4">
+
+            <h2 class="fw-bold text-center mb-4">Kayıt Ol</h2>
+
+            <form method="post">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg">Kayıt Ol</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

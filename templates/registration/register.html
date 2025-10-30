@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .form-control:focus {
+        border-color: #ced4da;
+        box-shadow: 0 0 0 0.25rem rgba(206, 212, 218, 0.5) !important;
+    }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <div class="bg-light p-4 p-md-5 rounded-3 shadow-sm mt-4">
+
+            <h2 class="fw-bold text-center mb-4">Kayıt Ol</h2>
+
+            <form method="post">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                    <div class="alert alert-danger" role="alert">
+                        <strong>Kayıt Başarısız!</strong> Lütfen aşağıdaki sorunları düzeltin:
+                        <ul>
+                            {% for field, errors in form.errors.items %}
+                                {% for error in errors %}
+                                    <li>
+                                        {% if field != '__all__' %}
+                                            {{ field|title }}:
+                                        {% endif %}
+                                        {{ error }}
+                                    </li>
+                                {% endfor %}
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+                <div class="form-floating mb-3">
+                    <input type="text" name="username" class="form-control" id="id_username" placeholder="Kullanıcı Adı" required>
+                    <label for="id_username">Kullanıcı Adı</label>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input type="password" name="password1" class="form-control {% if form.password1.errors %}is-invalid{% endif %}" id="id_password1" placeholder="Şifre" required>
+                    <label for="id_password1">Şifre</label>
+                    <div class="invalid-feedback form-errors">
+                        {{ form.password1.errors }}
+                    </div>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input type="password" name="password2" class="form-control" id="id_password2" placeholder="Şifre (Tekrar)" required>
+                    <label for="id_password2">Şifre (Tekrar)</label>
+                </div>
+
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-dark btn-lg">Kayıt Ol ve Giriş Yap</button>
+                </div>
+
+            </form>
+
+            <div class="text-center mt-4">
+                <p class="mb-0 text-muted">
+                    Zaten bir hesabın var mı?
+                    <a href="{% url 'login' %}" class="text-dark fw-bold text-decoration-none">Giriş Yap</a>
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

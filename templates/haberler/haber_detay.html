@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <article>
+                <header class="mb-4 text-center">
+                    <h1 class="fw-bolder mb-1">{{ haber.baslik }}</h1>
+                </header>
+
+                {% if haber.ana_resim %}
+                <figure class="mb-4 text-center">
+                    <img class="img-fluid rounded shadow-sm" src="{{ haber.ana_resim.url }}" alt="{{ haber.baslik }}" style="max-height: 450px; width: auto;">
+                    <figcaption class="figure-caption text-center mt-2 small text-muted">
+                        {{ haber.baslik }} - Kapak Fotoğrafı
+                    </figcaption>
+                </figure>
+                {% endif %}
+
+                <section class="mb-5 fs-5">
+                    {{ haber.icerik|safe }}
+                </section>
+
+                {% if haber.resimler.all %}
+                    <div class="gallery-section mt-5">
+                        <h4 class="text-center mb-4 border-top pt-4">Haberden Diğer Kareler</h4>
+                        <div class="row">
+                            {% for resim_nesnesi in haber.resimler.all %}
+                            <div class="col-md-4 mb-4">
+                                <a href="{{ resim_nesnesi.resim.url }}" target="_blank" title="Resmi yeni sekmede aç">
+                                    <img src="{{ resim_nesnesi.resim.url }}" class="img-fluid rounded shadow-sm" alt="Haber Galerisi Fotoğrafı">
+                                </a>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+                <div class="text-end text-muted fst-italic mt-4 border-top pt-3">
+                    <p class="mb-0 small">
+                        <strong>Kategori:</strong>
+                        <a href="{% url 'kategori_sayfasi' haber.kategori.id %}" class="text-decoration-none fw-bold">{{ haber.kategori.isim }}</a>
+                    </p>
+                    <p class="small">
+                        <strong>Yayınlanma Tarihi:</strong> {{ haber.olusturma_tarihi|date:"d F Y H:i" }}
+                    </p>
+                </div>
+
+            </article>
+
+            <hr class="my-4">
+
+            <div class="col-12 col-md-8 mx-auto">
+                <div class="card border-0 bg-light">
+                  <div class="card-body text-center p-3">
+                        <p class="small mb-0 text-muted">
+                          Bu haberi <strong>{{ haber.editor.get_full_name|default:haber.editor.username }}</strong> hazırladı.
+                        </p>
+                  </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+        </div> {# col-lg-8 kapanışı #}
+    </div> {# row kapanışı #}
+
+    <hr class="my-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">Bir Yorum Bırakın</h5>
+                    {% if user.is_authenticated %}
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                {{ yorum_formu.icerik }}
+                            </div>
+                            <button type="submit" class="btn btn-dark">Yorumu Gönder</button>
+                        </form>
+                    {% else %}
+                        <div class="alert alert-warning" role="alert">
+                            Yorum yapabilmek için lütfen <a href="{% url 'login' %}?next={{ request.path }}">giriş yapın</a>.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <h4 class="mb-3">Yorumlar ({{ yorumlar.count }})</h4>
+            {% for yorum in yorumlar %}
+                <div class="d-flex mb-4">
+                    <div class="flex-shrink-0 me-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-person-circle text-secondary" viewBox="0 0 16 16">
+                          <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                          <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                        </svg>
+                    </div>
+                    <div class="w-100">
+                        <div class="d-flex justify-content-between">
+                            <h6 class="fw-bold">{{ yorum.kullanici.username }}</h6>
+                            <small class="text-muted">{{ yorum.olusturma_tarihi|timesince }} önce</small>
+                        </div>
+                        <p style="white-space: pre-wrap;">{{ yorum.icerik }}</p>
+                    </div>
+                </div>
+            {% empty %}
+                <p>Henüz hiç yorum yapılmamış. İlk yorumu siz yapın!</p>
+            {% endfor %}
+
+        </div> {# col-lg-8 kapanışı #}
+    </div> {# row kapanışı #}
+    {% endblock %}

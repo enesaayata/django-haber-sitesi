@@ -1,0 +1,18 @@
+# Sanal Ortam (Zaten sildik ama garanti olsun)
+.venv/
+venv/
+
+# Python Cache Dosyaları
+__pycache__/
+*.pyc
+
+# Kod Editörü Ayarları
+.idea/
+.vscode/
+
+# Veritabanı (GÜVENLİK RİSKİ - ASLA YÜKLENMEZ)
+db.sqlite3
+db.sqlite3-journal
+
+# Kullanıcıların Yüklediği Resimler (61 MB'LIK KISIM BURASI - ASLA YÜKLENMEZ)
+media/
